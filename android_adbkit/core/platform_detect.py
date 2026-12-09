@@ -36,4 +36,5 @@ def detect_arch():
     if not arch:
         raise RuntimeError(f"[android_adbkit] unsupported architecture: '{machine}'.")
 
+
     return arch

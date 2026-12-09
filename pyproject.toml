@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "android_adbkit"
-version = "1.0.0"
+version = "1.0.1"
 description = "Automated ADB (Android Platform-Tools) downloader and manager."
 readme = "README.md"
 requires-python = ">=3.8"
@@ -23,3 +23,4 @@ Repository = "https://github.com/pusheandoando/android_adbkit"
 
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["android_adbkit*"]

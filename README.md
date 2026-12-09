@@ -30,7 +30,7 @@ pip3 install --upgrade git+https://github.com/pusheandoando/android_adbkit.git
 
 
 ## Usage
-```bash
+```python
 from android_adbkit import get_adb
 
 adb = get_adb()
@@ -39,7 +39,7 @@ print(adb)
 # ~/.android_adbkit/platform-tools/adb
 ```
 
-```bash
+```python
 import subprocess
 from android_adbkit import get_adb
 
@@ -50,7 +50,7 @@ subprocess.run([adb, "devices"])
 
 
 ### Checking the installed version
-```bash
+```python
 adb = get_adb()
 
 print(adb.version())
@@ -58,19 +58,19 @@ print(adb.version())
 
 
 ### Auto-updating to the latest version
-```bash
+```python
 adb = get_adb(auto_update=True)
 ```
 
 
 ### Requesting a specific version
-```bash
+```python
 adb = get_adb(version="35.0.2")
 ```
 
 
 ### Custom download path
-```bash
+```python
 adb = get_adb(
     download_path = "/custom/path",
     auto_update = True
@@ -85,12 +85,12 @@ The folder must already exist. It is never created automatically: if it does not
 `get_adb()` is safe to call from multiple threads or processes at the same time, including with `auto_update=True`: a lock file under the storage directory serializes the version check and the install, and a new version is staged in a temporary folder and only swapped into place once the download and extraction fully succeed.
 
 A successfully resolved adb path is also cached in memory for `cache_ttl` seconds (300 by default), so repeated calls from the same process return immediately without checking the network or the filesystem:
-```bash
+```python
 adb = get_adb(auto_update=True, cache_ttl=60)
 ```
 
 Use `cache_ttl=0` to disable caching, or call `clear_cache()` to drop the cached result manually:
-```bash
+```python
 from android_adbkit import get_adb, clear_cache
 
 clear_cache()
